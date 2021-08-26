@@ -79,18 +79,19 @@ robot.ff_torque.selec1(0, 6)
 robot.ff_torque.selec2(0, 32) 
 
 robot.ctrl_manager.addCtrlMode("torque")
-#robot.ctrl_manager.setCtrlMode("lsy-lsr-lay-le", "torque")
-robot.ctrl_manager.setCtrlMode("lhy-lhr-lhp-lk-lap-lar-rhy-rhr-rhp-rk-rap-rar-ty-tp-lsy-lsr-lay-le-lwy-lwp-lwr-rsy-rsr-ray-re-rwy-rwp-rwr", "torque")
+robot.ctrl_manager.setCtrlMode("lhy-lhr-lhp-lk-lap-lar-rhy-rhr-rhp-rk-rap-rar-ty-tp-lsy-lsr-lay-le-lwy-lwp-lwr-rsy-rsr-ray-re-rwy-rwp-rwr", "torque", "torque")
 plug(robot.ff_torque.sout, robot.ctrl_manager.signal('ctrl_torque'))
 
 robot.ctrl_manager.addCtrlMode("pos")
-robot.ctrl_manager.setCtrlMode("lh-rh-hp-hy", "pos")
+robot.ctrl_manager.setCtrlMode("lh-rh-hp-hy", "pos", "position")
 joint_ctrl = np.zeros(38)
 joint_ctrl = robot.device.robotState.value
+joint_ctrl[27] = -0.01
+joint_ctrl[35] = -0.01
 robot.ctrl_manager.signal('ctrl_pos').value = joint_ctrl
 
 robot.ctrl_manager.addCtrlMode("base")
-robot.ctrl_manager.setCtrlMode("freeflyer", "base")
+robot.ctrl_manager.setCtrlMode("freeflyer", "base", "freeflyer")
 plug(robot.inv_dyn.q_des, robot.ctrl_manager.signal('ctrl_base'))
 
 plug(robot.ctrl_manager.signal('u_safe'), robot.device.control)
